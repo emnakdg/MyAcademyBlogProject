@@ -3,7 +3,7 @@ using Blogy.Entity.Entities.Common;
 using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
 
-namespace Blogy.DataAccess.Repositories.GenericRepositories
+namespace Blogy.DataAccess.Repositories.GenericRepository
 {
     public class GenericRepository<TEntity> : IGenericRepository<TEntity> where TEntity : BaseEntity
     {

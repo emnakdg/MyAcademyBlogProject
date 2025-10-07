@@ -1,0 +1,17 @@
+﻿@model CreateCategoryDto
+@{
+    ViewData["Title"] = "CreateCategory";
+}
+
+<h3>Yeni Kategori Oluştur</h3>
+<form method="post">
+    <div class="form-group">
+        <label>Kategori Adı</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+        <br />
+    </div>
+    <button class="btn btn-primary">Kaydet</button>
+    <a href="/Admin/Category/Index" class="btn btn-secondary">Geri Dön</a>
+</form>
+

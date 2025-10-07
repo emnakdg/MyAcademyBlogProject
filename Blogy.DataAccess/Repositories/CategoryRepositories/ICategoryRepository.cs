@@ -1,4 +1,4 @@
-﻿using Blogy.DataAccess.Repositories.GenericRepositories;
+﻿using Blogy.DataAccess.Repositories.GenericRepository;
 using Blogy.Entity.Entities;
 
 namespace Blogy.DataAccess.Repositories.CategoryRepositories

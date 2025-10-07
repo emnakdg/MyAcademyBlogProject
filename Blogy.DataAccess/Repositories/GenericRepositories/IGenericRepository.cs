@@ -1,7 +1,7 @@
 ﻿using Blogy.Entity.Entities.Common;
 using System.Linq.Expressions;
 
-namespace Blogy.DataAccess.Repositories.GenericRepositories
+namespace Blogy.DataAccess.Repositories.GenericRepository
 {
     public interface IGenericRepository<TEntity> where TEntity : BaseEntity
     {
