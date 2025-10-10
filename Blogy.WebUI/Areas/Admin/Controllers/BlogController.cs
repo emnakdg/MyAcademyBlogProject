@@ -1,12 +1,26 @@
 ﻿using Blogy.Business.DTOs.BlogDtos;
 using Blogy.Business.Services.BlogServices;
+using Blogy.Business.Services.CategoryServices;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace Blogy.WebUI.Areas.Admin.Controllers
 {
     [Area("Admin")]
-    public class BlogController(IBlogService _blogService) : Controller
+    public class BlogController(IBlogService _blogService, ICategoryService _categoryService) : Controller
     {
+        private async Task GetCategoriesAsync()
+        {
+            var categories = await _categoryService.GetAllAsync();
+            ViewBag.categories = (from category in categories
+                                  select new SelectListItem
+                                  {
+                                      Text = category.CategoryName,
+                                      Value = category.Id.ToString()
+
+                                  }).ToList();
+        }
+
         public async Task<IActionResult> Index()
         {
             var blogs = await _blogService.GetBlogsWithCategoriesAsync();
@@ -14,8 +28,9 @@ namespace Blogy.WebUI.Areas.Admin.Controllers
         }
 
         [HttpGet]
-        public IActionResult CreateBlog()
+        public async Task<IActionResult> CreateBlog()
         {
+            await GetCategoriesAsync();
             return View();
         }
 
@@ -24,9 +39,37 @@ namespace Blogy.WebUI.Areas.Admin.Controllers
         {
             if (!ModelState.IsValid)
             {
+                await GetCategoriesAsync();
                 return View(dto);
             }
             await _blogService.CreateAsync(dto);
+            return RedirectToAction("Index");
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> UpdateBlog(int id)
+        {
+            await GetCategoriesAsync();
+            var blog = await _blogService.GetByIdAsync(id);
+            if (blog == null) return NotFound();
+            return View(blog);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> UpdateBlog(UpdateBlogDto dto)
+        {
+            if (!ModelState.IsValid)
+            {
+                await GetCategoriesAsync();
+                return View(dto);
+            }
+            await _blogService.UpdateAsync(dto);
+            return RedirectToAction("Index");
+        }
+
+        public async Task<IActionResult> DeleteBlog(int id)
+        {
+            await _blogService.DeleteAsync(id);
             return RedirectToAction("Index");
         }
     }
