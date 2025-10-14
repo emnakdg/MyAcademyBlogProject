@@ -4,6 +4,7 @@ namespace Blogy.Business.Services.CategoryServices
 {
     public interface ICategoryService
     {
+        Task<List<ResultCategoryDto>> GetCategoriesWithBlogsAsync();
         Task<List<ResultCategoryDto>> GetAllAsync();
         Task<UpdateCategoryDto> GetByIdAsync(int id);
         Task CreateAsync(CreateCategoryDto categoryDto);
